@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudGuard | Secure Scam Reporting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="glow-bg"></div>
+    <div class="glow-bg-2"></div>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <i class="fas fa-shield-virus"></i> Fraud<span>Guard</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#report">File Complaint</a></li>
+            <li><a href="#status">Check Status</a></li>
+        </ul>
+        <a href="#report" class="nav-btn glow-effect">Report Now</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-text fade-in-up">
+            <div class="badge"> <i class="fas fa-check-circle"></i> Official Reporting Portal</div>
+            <h1>Recover What Was <br><span class="text-gradient">Stolen From You.</span></h1>
+            <p>Securely report investment fraud and scams. We generate a Case ID and help you submit details to our admins instantly via WhatsApp or Email.</p>
+            <div class="hero-buttons">
+                <a href="#report" class="btn-main glow-effect">Start Complaint <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        <div class="hero-visual fade-in-up delay-1">
+            <div class="glass-card float-anim">
+                <div class="icon-box"><i class="fas fa-lock"></i></div>
+                <h3>Secure Submission</h3>
+                <p>Choose your preferred secure channel.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section id="report" class="container">
+        <div class="section-header fade-in-up">
+            <h2>File a <span>Complaint</span></h2>
+            <p>Complete the form below.</p>
+        </div>
+        
+        <div class="form-wrapper glass-card fade-in-up">
+            <div class="steps-header">
+                <div class="step active" id="dot1">1</div>
+                <div class="line"></div>
+                <div class="step" id="dot2">2</div>
+                <div class="line"></div>
+                <div class="step" id="dot3">3</div>
+            </div>
+
+            <form id="complaintForm">
+                <!-- STEP 1 -->
+                <div class="form-step active-step" id="step1">
+                    <h3>Incident Details</h3>
+                    <div class="input-grid">
+                        <div class="input-box">
+                            <label>Scam Source</label>
+                            <select id="source" required>
+                                <option value="">Select Platform</option>
+                                <option>Facebook</option>
+                                <option>Instagram</option>
+                                <option>WhatsApp</option>
+                                <option>Telegram</option>
+                                <option>Crypto Wallet</option>
+                            </select>
+                        </div>
+                        <div class="input-box">
+                            <label>Scam Type</label>
+                            <select id="type" required>
+                                <option value="">Select Category</option>
+                                <option>Investment / Crypto</option>
+                                <option>Job Offer</option>
+                                <option>Romance Scam</option>
+                                <option>Phishing / Hack</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-main full-width" onclick="nextStep(2)">Next Step</button>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="form-step" id="step2">
+                    <h3>Scammer Information</h3>
+                    <div class="input-grid">
+                        <div class="input-box">
+                            <label>Scammer's Name / Link</label>
+                            <input type="text" id="scammerName" placeholder="Name or URL" required>
+                        </div>
+                        <div class="input-box">
+                            <label>Amount Lost ($)</label>
+                            <input type="number" id="amountLost" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    <div class="input-box">
+                        <label>Describe the Incident</label>
+                        <textarea id="narrative" rows="3" placeholder="Tell us how it happened..." required></textarea>
+                    </div>
+                    <div class="buttons-grid">
+                        <button type="button" class="btn-secondary" onclick="prevStep(1)">Back</button>
+                        <button type="button" class="btn-main" onclick="nextStep(3)">Next</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="form-step" id="step3">
+                    <h3>Your Contact Info</h3>
+                    <div class="input-grid">
+                        <div class="input-box">
+                            <label>Your Full Name</label>
+                            <input type="text" id="victimName" placeholder="John Doe" required>
+                        </div>
+                        <div class="input-box">
+                            <label>WhatsApp Number</label>
+                            <input type="text" id="victimPhone" placeholder="+234..." required>
+                        </div>
+                    </div>
+                    <div class="buttons-grid">
+                        <button type="button" class="btn-secondary" onclick="prevStep(2)">Back</button>
+                        <button type="submit" class="btn-main glow-effect">Submit Complaint</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- NEW: SELECTION MODAL (This is the Popup) -->
+    <div id="selectionModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-paper-plane"></i>
+                <h3>Choose Submission Method</h3>
+                <p>Your Case ID: <span id="modalCaseId" style="color: #00c6ff;">Generating...</span></p>
+            </div>
+            <div class="modal-body">
+                <p>How would you like to send this report to our admin?</p>
+                
+                <button onclick="sendViaWhatsApp()" class="btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Send via WhatsApp
+                </button>
+                
+                <button onclick="sendViaGmail()" class="btn-gmail">
+                    <i class="fas fa-envelope"></i> Send via Gmail
+                </button>
+                
+                <button onclick="closeModal()" class="btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Check Status -->
+    <section id="status" class="container status-section">
+        <div class="glass-card small-card fade-in-up">
+            <h3><i class="fas fa-search"></i> Track Your Case</h3>
+            <div class="search-bar">
+                <input type="text" id="trackInput" placeholder="e.g. CASE-8821">
+                <button onclick="checkStatus()">Check</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 FraudGuard. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
